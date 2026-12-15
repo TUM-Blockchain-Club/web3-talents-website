@@ -1,4 +1,5 @@
 import { SpeakerCard } from "./cards";
+import { andiSchmitt, curriculum, jonasGebele } from "./course-content";
 
 // One shared historical lineup for the homepage and course page.
 const previousSpeakers = [
@@ -10,10 +11,7 @@ const previousSpeakers = [
     topic: "Decentralization & Trust",
   },
   {
-    name: "Jonas Gebele",
-    image: "/speakers/csm_jonas-gebele_bfc36846d9.webp",
-    role: "Research Associate",
-    organization: "@Technical University of Munich",
+    ...jonasGebele,
     topic: "Cryptography and Hashing",
   },
   {
@@ -24,10 +22,7 @@ const previousSpeakers = [
     topic: "Wallets & Peer-to-Peer Networks & Propagation",
   },
   {
-    name: "Andi Schmitt",
-    image: "/speakers/andi.jpeg",
-    role: "Co-founder",
-    organization: "@LightUpKryptos",
+    ...andiSchmitt,
     topic: "Bitcoin Data Structure and Transactions",
   },
   {
@@ -102,16 +97,17 @@ type SpeakerCardsProps = {
 export function PlannedSpeakerCards({
   prefix = "web3t-speaker",
 }: SpeakerCardsProps) {
-  return (
-    <SpeakerCard
-      prefix={prefix}
-      name="Andi Schmitt"
-      image="/speakers/andi.jpeg"
-      imageAlt="Andi Schmitt"
-      role="Co-founder"
-      organization="@LightUpKryptos"
-      topic="Topic 1: The Need for Decentralization & Digital Trust"
-    />
+  const courseTopics = curriculum.flatMap((phase) => phase.topics);
+  return courseTopics.map(({ number, title, speaker }) =>
+    speaker ? (
+      <SpeakerCard
+        key={number}
+        {...speaker}
+        prefix={prefix}
+        imageAlt={speaker.name}
+        topic={`Topic ${number}: ${title}`}
+      />
+    ) : null,
   );
 }
 

@@ -10,6 +10,20 @@ export const courseFacts = {
   applicationUrl: "https://tally.so/r/BE4l9Y",
 };
 
+export const andiSchmitt = {
+  name: "Andi Schmitt",
+  image: "/speakers/andi.jpeg",
+  role: "Co-founder",
+  organization: "@LightUpKryptos",
+};
+
+export const jonasGebele = {
+  name: "Jonas Gebele",
+  image: "/speakers/csm_jonas-gebele_bfc36846d9.webp",
+  role: "Research Associate",
+  organization: "@Technical University of Munich",
+};
+
 // Full topic plan from the course team's "Fundamentals Course Topics" document.
 // Lecturer-only planning notes (speaker selection, sponsor pitch slots) stay
 // internal; notes that describe what students will experience are kept.
@@ -24,7 +38,12 @@ export type CurriculumTopic = {
   number: number;
   weeks: string;
   title: string;
-  speaker?: string;
+  speaker?: {
+    name: string;
+    image: string;
+    role: string;
+    organization: string;
+  };
   points: CurriculumPoint[];
 };
 
@@ -47,7 +66,7 @@ export const curriculum: CurriculumPhase[] = [
         number: 1,
         weeks: "1–2",
         title: "The Need for Decentralization & Digital Trust",
-        speaker: "Andi Schmitt",
+        speaker: andiSchmitt,
         points: [
           {
             label: "Centralized vs. Decentralized Systems",
@@ -67,6 +86,7 @@ export const curriculum: CurriculumPhase[] = [
         number: 2,
         weeks: "3–4",
         title: "Cryptography: Hashing, Keys & Signatures",
+        speaker: jonasGebele,
         points: [
           {
             label: "Part A (Integrity)",

@@ -177,7 +177,7 @@ export function CourseInformation() {
                         <h3 className="web3t-curriculum__title">
                           Weeks {topic.weeks}: {topic.title}
                         </h3>
-                        {topic.speaker ? <p>Speaker: {topic.speaker}</p> : null}
+                        {topic.speaker && <p>Speaker: {topic.speaker.name}</p>}
                         <CurriculumPoints points={topic.points} />
                       </div>
                     ))}
