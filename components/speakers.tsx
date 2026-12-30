@@ -172,7 +172,7 @@ export function Speakers() {
                     <p className="text-sm font-semibold text-foreground/80 mb-4">@{speaker.company}</p>
 
                     <p className="text-xs text-muted-foreground italic border-t border-border pt-4">
-                      Topic: "{speaker.topic}"
+                      Topic: &quot;{speaker.topic}&quot;
                     </p>
                   </div>
                 </div>

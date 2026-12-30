@@ -205,7 +205,7 @@ export function Curriculum() {
   return (
     <section id="curriculum" className="py-24 px-6">
       <div className="max-w-7xl mx-auto">
-        <p className="text-accent font-semibold text-sm tracking-widest uppercase mb-6">What You'll Learn</p>
+        <p className="text-accent font-semibold text-sm tracking-widest uppercase mb-6">What You&apos;ll Learn</p>
         <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">Curriculum & Key Facts</h2>
         <p className="text-muted-foreground mb-12 max-w-3xl">
           Our comprehensive 10-topic curriculum is designed to build your blockchain knowledge progressively,
