@@ -9,7 +9,7 @@ import {
 
 const TabsContext = createContext({
   active: "desc",
-  setActive: (_tab: string) => {},
+  setActive: (() => {}) as (tab: string) => void,
   id: "",
 });
 export function CourseTabs({ children }: { children: ReactNode }) {
